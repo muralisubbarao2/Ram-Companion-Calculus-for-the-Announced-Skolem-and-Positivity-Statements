@@ -1,79 +1,58 @@
 Abstract
-Source and status. This report studies three of the 41 Lean 4/Mathlib statement files linked
-in L. Alp¨oge’s post of December 7, 2026 [1]: EffectiveRoth.lean, EffectiveSubspace.lean
-and EffectiveRidout.lean. AbcInequalityRationals.lean is used only as a hypothesis.
-The files are announced, unverified statements. Only statements were released; each file ends
-in theorem statement : Statement := sorry, and no proof is public. Secondary coverage
-lists “effective Roth”, reportedly extended to the Subspace theorem, among the announced
-results [2, 3]. In the literature the three statements are open: they are explicit, effective forms
-of the theorems of Roth, Ridout and Schmidt, whose known proofs are ineffective. Nothing in
-this report proves any of the 41 statements, and nothing in it describes the unreleased proofs.
-We work with instances: fixed polynomials, fixed point families and fixed levels n0 (exponent
-2 + 1/(n0 + 1)).
-Approach. The hypergeometric (Thue–Baker–Chudnovsky–Bennett–Voutier) route and the
-Beukers–Zudilin route are the main known effective methods below Liouville’s exponent for
-special numbers. In both, the Pad´e step is a finite Ram jet-matching problem. Its remainder
-is a Beta-moment integral, and the whole argument fits the six-panel contradiction ledger of
-TR46 [4]. Every new statement carries a claim class.
-What is new. (1) Section 6 (EffectiveRoth; relevance 4 for instances, 2 for the general statement).
-[Proved here; classical in substance.] Explicit Ram–Pad´e pairs of every type for (1−z)ν,
-with the Euler–Beta remainder. The diagonal approximant is identified with the Gauss quadrature
-of a Beta moment functional, and the jet Casoratian is exact. [Proved here; classical in
-substance.] An irrationality measure for (a/b)±1/n with an explicit constant, written as a TR46
-ledger. A ledger identity μ = 2 + 2 log(Λδ)/ logE shows that the excess over Roth’s exponent
-is the anchor’s arithmetic defect. For 3
+Source and status. This report studies two of the 41 Lean 4/Mathlib statement files linked
+in L. Alp¨oge’s post of December 7, 2026 [1]: SkolemProblem.lean (seven conjuncts) and
+SkolemPositivity.lean (ten conjuncts). The files are announced, unverified statements. Only
+statements were released; each file ends in theorem statement : Statement := sorry, and
+no proof is public. Secondary coverage reports decidability of Skolem’s problem as one announced
+corollary [2, 3]. Most of the conjuncts are open problems or explicit strengthenings
+of them (Skolem’s problem, Positivity for simple recurrences of every order, explicit Skolem–
+Mahler–Lech bounds). Two are known theorems of Ouaknine and Worrell [4, 5], and four are
+elementary. Nothing in this report proves any of the 41 statements, and nothing in it describes
+the unreleased proofs.
+Approach. We read a linear recurrence as a Ram companion module and develop three
+Ram tools. The first is the exponential-polynomial (discrete Opitz–Ram) representation with
+its Prony/Hankel annihilator. The second is the exact dominant-core/certified-tail split of
+TR303 [6]. The third is the Kronecker torus of dominant phases from RCE04 [7]. Every
+new statement carries a claim class.
+What is new. (1) Section 6. [Proved here; core classical, cf. Dubickas and Yokoyama–Li–
+Nemes.] The minimal non-degeneracy period L0 is read off the cyclotomic factors of one ratio
+polynomial. [Proved here.] The exact universal periods are 1, 1, 12, 12, 120, 120, 2520 for orders
+k = 0, . . . , 6, against the Lean period skolemPeriod(2) = 64! ≈ 1.3 × 1089. [Proved here.]
+A period-lifting lemma shows that the Lean constant 7 acts at the class-index scale. It also
+shows that the Stable/Oscillating classification transfers only under saturation, with an explicit
+counterexample. [Proved here, using SML as Literature.] skolemZerosPeriodic explicit is
+equivalent to an explicit bound on the last sporadic zero. [Executed check.] The certificate tool
+RamClassForm. (2) Section 7. [Proved here, with Mahler, Matveev and Voutier as Literature
+inputs.] A closed-form sign threshold NA(k,H) holds on every Lean class with at most three
+dominant roots, with logNA ≤ 32 k! k3 log(4
 √
-2 the measure is | 3
-√
-2 − x/y| > (2.80 · 108 y2.94709)−1.
-[Executed + Literature.] A measured prime-savings ledger converges to Chudnovsky’s exponent
-2.42971, and every published exponent for 3
-√
-2 is mapped to an equivalent net denominator rate.
-[Proved here + Literature + Executed.] Certified EffectiveRoth instances, with exact violation
-sets:
-• every instance with deg f = 2 (Liouville);
-• X3 − 2 at n0 = 0 and at n0 = 1 (Bennett’s headline bound 1
-4 q−5/2 does not suffice; his
-PLMS bound and Voutier’s do);
-• cube roots of 17, 20, 39, 50 up to n0 = 4;
+k + 1H). This is a tower of height 2, against
+the Lean towers of height 7 (signsExplicit) and 6 (skolemExplicit). The theorem gives an
+explicit size, not effectivity: effectivity on this regime is classical (Mignotte–Shorey–Tijdeman,
+Vereshchagin). [Literature reduction; packaging Proved here.] A Lean-level Skolem≤Positivity
 1
-• the family NXn − (N + 1) for every n0 once N is large.
-The certified thresholds satisfy log y0 ≤ 1.2 · 104, and the sharp ones Y ∗ ≤ 8.4 · 105. The
-announced threshold is log y ≥ 2271.9
-. [Proved here, using Roth’s theorem.] An anchor barrier:
-diagonal Ram–Pad´e measures for n
-√
-m come from finitely many sporadic anchors. With the
-TR21 tensor-power barrier [5], this shows why one-variable Pad´e jets cannot reach the general
-statement. (2) Section 7 (EffectiveSubspace with r = 2, K = Q, T = {2, 3} on Mahler’s
-points (3k, 2kp); relevance 3, 2 for the general statement). [Proved here; not a Ram result.] An
-exact S-adic dictionary of the Lean quantities, which turns the hypothesis hle into a weighted
-bound for ∥(3/2)k∥. [Proved here.] The level n0 = 0 holds on the whole family (Liouville
-and Levi ben Gershon). [Literature + Proved here.] The level n0 = 1 is not an effectively
-known theorem. Only Zudilin’s base 0.5803 exceeds 3−1/2, and the 2-adic weight 2v2(pk) is
-not controlled effectively. A 3-adic inheritance in the separation panel absorbs part of the
-3-adic weight. [Literature restated + Executed.] Zudilin’s construction in Ram jet language,
-with integer certificates for 60 ≤ k ≤ 3000. These are consistency checks only. [Conditional.]
-EffectiveSubspace at n0 = 3 would give the ideal Waring formula for k > K0 with log2 log2 K0 ≈
-533.46; AbcInequalityRationals at level 2 gives 114.00 (S. David’s route). The verified range
-has log2 log2 = 4.85. [Proved here + Executed.] An EffectiveRidout audit: the restriction d ≥ 2
-excludes Mahler’s application.
-Advantages of the Ram methods over the standard ones.
-• The Pad´e step is a finite jet system with an explicit solution. Its positive Beta-moment
-remainder gives sign, non-vanishing and size in one stroke.
-• The Gauss-quadrature identification puts the denominators into orthogonal-polynomial
-theory.
-• The TR46 ledger isolates the single quantity that decides the exponent, the net denominator
-rate, and gives a common yardstick for all published bounds.
-• Every arithmetic step is an integer identity that an RCE19-type checker can replay [6].
-• The thresholds obtained are explicit and small, against the announced towers.
-Disadvantages.
-• The methods work only for special numbers with a good anchor.
-• Ram Calculus supplies no Roth lemma, no product theorem, no geometry of numbers and
-no route to the general statements.
-• Rigorous prime savings need explicit prime counting, which is not in the corpus.
-• The classical content predates the Ram language, so the gain is organisation, explicit
-constants and certification, not new arithmetic.
-• For the (3/2)k family Ram contributes vocabulary only, and the decisive 2-adic obstruction
-is invisible to every known Pad´e ledger.
+reduction via u2 − 1. [Proved here.] The Ouaknine–Worrell order-6 obstruction lies inside
+this regime, where it blocks the positivity decision but not the sign threshold. (3) Section 8.
+[Proved here.] An exact one-sided sign window for the critical classes of IsCriticalClass.
+[Proved here.] A convergent-ladder theorem: if |B| > 2πA, every convergent block contains a
+certified negative term, and if |B| > 3πA/2, infinitely many blocks do. [Proved here.] In the
+homogeneous case the cutoff is π, which is sharp among α-uniform arguments, and the one-sided
+constant K+ lies in [1, 3/2]. [Proved here, adapting Ouaknine–Worrell.] Below the cutoffs, the
+question is equivalent to a one-sided inhomogeneous Lagrange-type inequality. [Proved here,
+with Literature inputs.] The count-6 clause of IsTameClass is effectively decidable for every
+cutoff c > 3π/2, including the Lean value c = 7. [Heuristic.] A reconstruction of 7 = ⌈2π⌉.
+[Executed check.] The complete list of six negative terms up to 1012 for one order-6 critical
+sequence.
+Advantages of the Ram methods over the standard ones. They give exact, integercheckable
+certificates: a Hankel rank, a cyclotomic test, exact class forms, sign windows and
+ladder rungs. They replace the astronomically large Lean constants by exact or explicit ones:
+minimal periods, tower 2 thresholds, and the cutoffs 2π, 3π/2 and π. They show exactly where
+Diophantine input enters. They also give concrete Lean-audit findings: the period constant is
+irrelevant beyond being a multiple of L0, and the constant 7 is measured in class units.
+Disadvantages. The Ram methods supply no new Diophantine input. The arithmetic is
+classical: Jordan form, Graeffe, cyclotomy, Mahler, Baker–Matveev, continued fractions. The
+open content is untouched: the last sporadic zero (effective SML), and Positivity below the
+cutoffs (Lagrange constants of arg λ/2π). The explicit constants are far from practical (1029
+against an observed ≤ 32). Exponential-polynomial numerics are ill-conditioned near clustered
+roots. Relevance grades: 4 (t01, representation and certification), 2–3 (t02), 3 (t03), and 1 for
+the decisive Diophantine step.
